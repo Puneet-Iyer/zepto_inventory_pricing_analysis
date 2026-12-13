@@ -31,7 +31,7 @@ This analysis explores these questions using the fields available in the dataset
 
 ## Dataset
 
-The dataset contains product-level fields such as:
+The dataset contains the following product-level fields. The `sku_id` column is generated as a primary key when the table is created in PostgreSQL.
 
 - `sku_id`
 - `category`
@@ -44,9 +44,14 @@ The dataset contains product-level fields such as:
 - `outOfStock`
 - `quantity`
 
-The SQL script assumes the dataset has been loaded into a PostgreSQL table named `zepto`.
 
-> Add the original dataset source and license/usage information here before publishing, if available.
+**Dataset Source:** [Zepto Inventory Dataset – Kaggle](https://www.kaggle.com/datasets/palvinder2006/zepto-inventory-dataset)
+
+The dataset was downloaded from Kaggle and used for this PostgreSQL inventory and pricing analysis.
+
+The dataset was imported into a PostgreSQL table named `zepto` for analysis.
+
+**Note:** Refer to the original Kaggle dataset page for licensing and usage terms.
 
 ## Tools and Technologies
 
@@ -78,23 +83,30 @@ The SQL script assumes the dataset has been loaded into a PostgreSQL table named
 
 ### 2. Average discount by category
 
-- Ice Cream & Desserts and Packaged Food have the highest reported average discount at **8.32%**.
-- Biscuits follows at **8.24%**.
-- Their average discounted selling prices differ, showing that discount levels and selling prices should be considered together.
+- Fruits & Vegetables has the highest reported average discount at **15.46%**, with an average discounted selling price of **₹39.84**.
+- Meats, Fish & Eggs follows at **11.03%**, with an average discounted selling price of **₹164.10**.
+- Chocolates & Candies, Ice Cream & Desserts, and Packaged Food have an average discount of **8.32%**, with an average discounted selling price of **₹141.08**.
+- Biscuits follows at **8.24%**, with an average discounted selling price of **₹52.78**.
 
 **Potential business consideration:** Compare discounting patterns with sales performance before deciding whether discount levels are effective.
 
 ### 3. Available inventory by category
 
-The third query ranks categories by the sum of `availableQuantity` and also counts records marked as in stock.
+- Munchies and Cooking Essentials have the highest reported available quantity, with **2,186 units each** and 450 in-stock product records each.
+- Packaged Food, Ice Cream & Desserts, and Chocolates & Candies follow with **1,521 available units each**.
+- Personal Care and Paan Corner have 1,458 available units each.
+- Meats, Fish & Eggs has the lowest reported available quantity at **152 units**, followed by Fruits & Vegetables at 275 units.
 
-The query output should be reviewed to identify where available units are concentrated. Category-level results are not stated here because no specific result figures were supplied with the project script.
+**Potential business consideration:** Categories with lower available inventory may warrant closer monitoring to ensure product availability. Categories with higher inventory levels should also be evaluated against actual customer demand before making replenishment or allocation decisions.
 
-### 4. Average price per gram
+**Calculation note:** Available quantity represents the sum of the `availableQuantity` field for each category. In-stock items are counted separately using the `outOfStock` field.
 
-- Fruits & Vegetables has the lowest reported average price per gram at **0.2534**.
-- Biscuits follows at **0.3560**.
-- Ice Cream & Desserts, Chocolates & Candies, and Packaged Food are reported at **0.6122**.
+### 4. Average price per gram (₹/gram)
+
+- Fruits & Vegetables has the lowest average price per gram at **₹0.2534**, with an average pack weight of **331g**.
+- Biscuits follows at **₹0.3560**, with an average pack weight of **188g**.
+- Personal Care and Paan Corner have the highest average price per gram at **₹1.8503**, with an average pack weight of **235g**.
+- Health & Hygiene follows closely at **₹1.8250**, with an average pack weight of **318g**.
 
 The analysis compares average product-level price per gram with average pack weight and average discounted selling price.
 
