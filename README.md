@@ -31,7 +31,7 @@ This analysis explores these questions using the fields available in the dataset
 
 ## Dataset
 
-The dataset contains the following product-level fields. The `sku_id` column is generated as a primary key when the table is created in PostgreSQL.
+The `sku_id` column is defined as a `SERIAL` primary key in PostgreSQL, which automatically generates a unique ID for each inserted record.
 
 - `sku_id`
 - `category`
@@ -92,7 +92,7 @@ The dataset was imported into a PostgreSQL table named `zepto` for analysis.
 
 ### 3. Available inventory by category
 
-- Munchies and Cooking Essentials have the highest reported available quantity, with **2,186 units each** and 450 in-stock product records each.
+- Munchies and Cooking Essentials had the highest available inventory, with **2,186 units each** and **450 in-stock product records each**.
 - Packaged Food, Ice Cream & Desserts, and Chocolates & Candies follow with **1,521 available units each**.
 - Personal Care and Paan Corner have 1,458 available units each.
 - Meats, Fish & Eggs has the lowest reported available quantity at **152 units**, followed by Fruits & Vegetables at 275 units.
@@ -125,6 +125,7 @@ The analysis compares average product-level price per gram with average pack wei
 - MRP and discounted selling price are divided by 100 to convert paisa into rupees.
 - The script checks for `NULL` values across the main product fields.
 - Repeated product names are identified by counting SKU records with the same name. Repeated names are not automatically treated as duplicate records because separate SKUs may represent different product variants or listings.
+- Run the price-conversion `UPDATE` statement only once on the imported source data. If you need to rerun the analysis from the beginning, reload the original dataset first to avoid converting the prices multiple times.
 
 **Important:** Run the cleaning statements on a working copy of the source data if you need to preserve the original dataset. The `DELETE` and `UPDATE` statements modify the table.
 
