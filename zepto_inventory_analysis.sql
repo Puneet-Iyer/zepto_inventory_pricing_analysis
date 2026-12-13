@@ -180,6 +180,24 @@ ORDER BY total_available_quantity DESC;
 
 
 /*
+KEY FINDINGS:
+Munchies and Cooking Essentials have the highest available inventory,
+with 2,186 units each and 450 in-stock product records each.
+
+Packaged Food, Ice Cream & Desserts, and Chocolates & Candies
+follow with 1,521 available units each.
+
+Personal Care and Paan Corner have 1,458 available units each.
+Meats, Fish & Eggs has the lowest reported available quantity
+at 152 units, followed by Fruits & Vegetables at 275 units.
+
+The results show differences in available inventory across categories.
+However, actual customer demand and sales data would be needed
+to determine whether inventory levels are sufficient.
+*/
+
+
+/*
 QUESTION 4:
 Which categories have the lowest and highest average price per gram,
 and how does that relate to average pack size (weightInGms)
@@ -205,17 +223,17 @@ SELECT
 FROM category_unit_value
 ORDER BY avg_price_per_gram ASC;
 
+
 /*
 KEY FINDINGS:
 Fruits & Vegetables has the lowest average price per gram at 0.2534
 (331g average weight and 39.84 average discounted price), followed
 by Biscuits at 0.3560 (188g and 52.78).
 
-Dairy, Bread & Batter and Beverages are reported at 0.4086 per gram
-(318g average weight and 103.73 average discounted price). Meats,
-Fish & Eggs is reported at 0.4906 (380g and 164.10). Ice Cream &
-Desserts, Chocolates & Candies, and Packaged Food are reported at
-0.6122 per gram (336g and 141.08).
+Personal Care and Paan Corner have the highest average price per gram
+at 1.8503 (235g average weight).
+
+Health & Hygiene follows at 1.8250 (318g average weight).
 
 Comparing average weight and price per gram shows that unit value
 can differ across categories even when average pack weights are similar.
