@@ -143,15 +143,19 @@ ORDER BY AVG(discountPercent) DESC;
 
 /*
 KEY FINDINGS:
-Ice Cream & Desserts and Packaged Food lead the average discount
-ranking at 8.32%, with an average discounted selling price of 141.08.
-Biscuits follows at 8.24%, with an average discounted selling price
-of 52.78.
+Fruits & Vegetables has the highest average discount at 15.46%,
+with an average discounted selling price of 39.84.
 
-The comparison shows that higher average discount percentages occur
-across categories with different average selling prices. For example,
-Biscuits has a lower average discounted price (52.78), while Packaged
-Food has a higher average discounted price (141.08).
+Meats, Fish & Eggs follows at 11.03%, with an average discounted
+selling price of 164.10.
+
+Chocolates & Candies, Ice Cream & Desserts, and Packaged Food
+have an average discount of 8.32%, with an average discounted
+selling price of 141.08. Biscuits follows at 8.24%, with an
+average discounted selling price of 52.78.
+
+The comparison shows that categories with higher average discounts
+can have different average discounted selling prices.
 
 Note: The discount column is kept numeric for correct sorting.
 Add a percent sign only when formatting the result for presentation.
