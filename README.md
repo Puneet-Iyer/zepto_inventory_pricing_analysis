@@ -52,7 +52,6 @@ The SQL script assumes the dataset has been loaded into a PostgreSQL table named
 
 - **PostgreSQL** — database and SQL analysis
 - **SQL** — data exploration, cleaning, aggregation, and business analysis
-- **VS Code** — SQL development environment (if used)
 
 ## SQL Concepts Demonstrated
 
